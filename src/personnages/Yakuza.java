@@ -1,7 +1,7 @@
 package personnages;
 
 public class Yakuza extends Humain {
-	String clan;
+	private String clan;
 	int rep=0;
 	
 	public Yakuza(String nom,int argent,String favorite_drink,String clan) {
@@ -14,7 +14,11 @@ public class Yakuza extends Humain {
 	public int getRep() {
 		return rep;
 	}
-
+	
+	public void direBonjour() {
+		super.direBonjour();
+		System.out.print("Mon clan est celui de "+clan+"\n");
+	}
 
 	public void Extorquer(Commercant victime) {
 		int argent=victime.seFaireExtorquer();

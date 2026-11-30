@@ -4,18 +4,19 @@ public class Humain {
 	private String nom;
 	private String favorite_drink;
 	private int argent;
+	private int nbConnaissance=0;
+	private Humain[] memoire;
 	
 	public Humain(String nom,String favorite_drink,int argent) {
 		this.argent=argent;
 		this.favorite_drink=favorite_drink;
 		this.nom=nom;
+		this.memoire=new Humain[30];
 	}
 
 	public String getNom() {
 		return nom;
 	}
-
-	
 	public void setNom(String nom) {
 		this.nom = nom;
 	}
@@ -57,4 +58,36 @@ public class Humain {
 			parler("Je n'ai plus que "+getArgent()+" sous en poche. Je ne peux même pas m'offrir un "+bien+" à "+prix+" sous");
 		}
 	}
+	
+	public void memoriser(Humain autreHumain) {
+		if(nbConnaissance>=memoire.length) {
+			for(int i=1;i<memoire.length;i++) {
+				memoire[i-1]=memoire[i];
+			}
+			memoire[memoire.length-1]=autreHumain;
+		}
+		else {
+			memoire[nbConnaissance]=autreHumain;
+			nbConnaissance++;
+		}
+	}
+	
+	
+	
+	public void faireConnaissanceAvec(Humain autreHumain) {
+		direBonjour();
+		autreHumain.direBonjour();
+		autreHumain.memoriser(this);
+		memoriser(autreHumain);
+		
+	}
+	public void listerConnaissance() {
+		System.out.print("Je connais beaucoup de monde dont: ");
+		int i=0;
+		while(memoire[i]!=null && i<memoire.length) {
+			System.out.print(memoire[i].getNom()+", ");
+			i++;
+		}
+	}
+	
 }
